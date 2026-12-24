@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DJ Ankit Palsana | Remix, Mixing & Editing</title>
+<meta name="description" content="DJ Ankit Palsana ke remix songs, online DJ mixer aur MP3 editor.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">DJ ANKIT <b>PALSANA</b></a>
+  <div><a href="#songs">Songs</a><a href="#videos">Videos</a><a href="#mixer">Mixer</a><a href="#editor">Editor</a><a href="#upload">Upload</a></div>
+</nav>
+
+<header id="home">
+  <div class="eq" aria-hidden="true"></div>
+  <h1>DJ ANKIT<br><span>PALSANA</span></h1>
+  <p>Remix • Mixing • Editing</p>
+  <a class="btn hot" href="https://www.youtube.com/@DjAnkitPalsana?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
+  <a class="btn" href="#songs">Songs suno</a>
+</header>
+
+<section id="songs">
+  <h2>Songs</h2>
+  <input type="search" id="search" placeholder="Song search karo...">
+  <ul id="songList"></ul>
+  <audio id="player" controls></audio>
+</section>
+
+<section id="videos">
+  <h2>Latest Videos</h2>
+  <div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=UU2AoAnpPpq1J66m0N_bIaw" title="DJ Ankit Palsana videos" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+</section>
+
+<section id="mixer">
+  <h2>DJ Mixer</h2>
+  <p class="hint">Dono deck me song load karo, crossfader se mix karo, Record dabake apna mix save karo.</p>
+  <div class="decks" id="decks"></div>
+  <div class="master">
+    <label>Crossfader (A ↔ B)<input type="range" id="xfade" min="0" max="1" step="0.01" value="0.5"></label>
+    <button class="btn" id="auto">Auto Fade (8 sec)</button>
+    <button class="btn hot" id="rec">● Record Mix</button>
+    <span id="recInfo"></span>
+  </div>
+</section>
+
+<section id="editor">
+  <h2>Song Editor</h2>
+  <p class="hint">MP3 load karo, waveform par drag karke hissa select karo, phir edit karo.</p>
+  <input type="file" id="edFile" accept="audio/*">
+  <canvas id="wave" width="1000" height="180"></canvas>
+  <p id="edInfo" class="hint"></p>
+  <div class="tools">
+    <button data-op="play">▶ Play</button><button data-op="stop">■ Stop</button>
+    <button data-op="trim">✂ Trim (selection rakho)</button><button data-op="cut">Cut (selection hatao)</button>
+    <button data-op="fadein">Fade In</button><button data-op="fadeout">Fade Out</button>
+    <button data-op="louder">Volume +</button><button data-op="softer">Volume −</button>
+    <button data-op="normalize">Normalize</button><button data-op="bass">Bass Boost</button>
+    <button data-op="echo">Echo</button><button data-op="slowed">Slowed + Reverb</button>
+    <button data-op="nightcore">Speed Up</button><button data-op="reverse">Reverse</button>
+    <button data-op="undo">↶ Undo</button>
+    <button data-op="mp3" class="hot">⬇ MP3</button><button data-op="wav">⬇ WAV</button>
+  </div>
+</section>
+
+<section id="upload">
+  <h2>Upload (sirf Owner)</h2>
+  <p class="hint">GitHub token se MP3 seedha website par publish hota hai. Token kisi ko mat dena. Setup README me likha hai.</p>
+  <form id="upForm">
+    <input id="ghRepo" placeholder="username/repo-name" required>
+    <input id="ghToken" type="password" placeholder="GitHub token" autocomplete="off" required>
+    <input id="upTitle" placeholder="Song ka naam (ek file ke liye)">
+    <input id="upFile" type="file" accept=".mp3,audio/mpeg" multiple required>
+    <label class="check"><input type="checkbox" id="remember"> Is phone/PC par token yaad rakho</label>
+    <button class="btn hot" id="upBtn">⬆ Upload karo</button>
+    <p id="upStatus" role="status"></p>
+  </form>
+</section>
+
+<footer>© <span id="year"></span> DJ Ankit Palsana · <a href="https://www.youtube.com/@DjAnkitPalsana" target="_blank" rel="noopener">YouTube</a></footer>
+<script src="lame.min.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
