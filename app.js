@@ -3,27 +3,47 @@ const $id = id => document.getElementById(id);
 $id('year').textContent = new Date().getFullYear();
 document.querySelector('.eq').innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="animation-delay:-${(i * 0.37 % 1).toFixed(2)}s;animation-duration:${0.6 + i % 5 * 0.12}s"></i>`).join('');
 
-let songs = [];
+const PLAYLISTS = ['Hariyanvi Song', 'Rajasthani Song', 'Old Hindi Song', 'New Hindi Song', 'Panjabi Song'];
+let songs = [], current = 'All';
+PLAYLISTS.forEach(p => $id('upList').add(new Option(p, p)));
+$id('upList').add(new Option('— Playlist chuno —', ''), 0);
+$id('upList').value = '';
+for (const p of ['All', ...PLAYLISTS]) {
+  const b = document.createElement('button');
+  b.textContent = p; b.dataset.p = p;
+  b.onclick = () => { current = p; showSongs(); };
+  $id('tabs').append(b);
+}
 const player = $id('player');
 function showSongs() {
   const q = $id('search').value.toLowerCase(), list = $id('songList');
   list.textContent = '';
-  const found = songs.filter(s => s.title.toLowerCase().includes(q));
+  $id('tabs').querySelectorAll('button').forEach(b => {
+    const p = b.dataset.p, n = songs.filter(s => p === 'All' || s.playlist === p).length;
+    b.textContent = `${p} (${n})`; b.classList.toggle('hot', p === current); b.setAttribute('aria-pressed', p === current);
+  });
+  const found = songs.filter(s => (current === 'All' || s.playlist === current) && s.title.toLowerCase().includes(q));
   if (!found.length) { list.innerHTML = `<li><span>${songs.length ? 'Koi song nahi mila.' : 'Naye songs jaldi aa rahe hain!'}</span></li>`; }
   for (const s of found) {
     const li = document.createElement('li'), name = document.createElement('span'), play = document.createElement('button'), dl = document.createElement('a');
     name.textContent = s.title; play.textContent = '▶'; play.setAttribute('aria-label', 'Play ' + s.title);
     dl.textContent = '⬇'; dl.className = 'btn'; dl.href = s.url; dl.download = '';
+    play.dataset.url = s.url;
     play.onclick = () => { list.querySelectorAll('li').forEach(x => x.classList.remove('on')); li.classList.add('on'); player.src = s.url; player.play(); };
     li.append(play, name, dl); list.append(li);
   }
 }
 function setSongs(data) {
-  songs = data.map(s => ({ title: s.title, url: s.file.split('/').map(encodeURIComponent).join('/') }));
+  songs = data.map(s => ({ title: s.title, playlist: s.playlist, url: s.file.split('/').map(encodeURIComponent).join('/') }));
   showSongs();
   document.querySelectorAll('.deck select').forEach(sel => { sel.length = 1; songs.forEach(s => sel.add(new Option(s.title, s.url))); });
 }
 $id('search').oninput = showSongs;
+// song khatam hone par playlist ka agla song
+player.onended = () => {
+  const b = $id('songList').querySelector('li.on')?.nextElementSibling?.querySelector('button');
+  if (b) b.click();
+};
 fetch('songs.json?t=' + Date.now()).then(r => r.json()).then(setSongs).catch(() => setSongs([]));
 
 // ---------- Upload ----------
@@ -53,6 +73,7 @@ $id('upForm').onsubmit = async e => {
   const files = [...$id('upFile').files], status = $id('upStatus'), btn = $id('upBtn');
   if (files.some(f => f.size > 25 * 1024 * 1024)) return status.textContent = 'Har file 25 MB se chhoti honi chahiye.';
   btn.disabled = true;
+  const playlist = $id('upList').value;
   try {
     store.set('repo', $id('ghRepo').value.trim());
     store.set('token', $id('remember').checked ? $id('ghToken').value.trim() : null);
@@ -63,11 +84,29 @@ $id('upForm').onsubmit = async e => {
       await put(file, await base64(f), 'Add song: ' + title);
       const meta = await gh('songs.json');
       const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
-      list.unshift({ title, file });
+      list.unshift({ title, file, playlist });
       await put('songs.json', await base64(new Blob([JSON.stringify(list, null, 2)])), 'Update song list', meta.sha);
     }
     status.textContent = '✔ Upload ho gaya! 1-2 minute me website par dikhega.';
     $id('upFile').value = ''; $id('upTitle').value = '';
   } catch (err) { status.textContent = '✖ ' + err.message; }
   btn.disabled = false;
+};
+
+// ---------- Channel logo ----------
+$id('logoFile').onchange = async e => {
+  const f = e.target.files[0], status = $id('upStatus');
+  if (!f) return;
+  if (!$id('ghRepo').value || !$id('ghToken').value) return status.textContent = 'Pehle repo aur token bharo, phir logo chuno.';
+  status.textContent = 'Logo upload ho raha hai...';
+  try {
+    const img = await createImageBitmap(f), c = document.createElement('canvas'), side = Math.min(img.width, img.height);
+    c.width = c.height = 400;
+    c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 400, 400);
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+    const old = await gh('logo.png').catch(() => ({}));
+    await put('logo.png', await base64(blob), 'Update logo', old.sha);
+    status.textContent = '✔ Logo lag gaya! 1-2 minute me dikhega.';
+  } catch (err) { status.textContent = '✖ ' + err.message; }
+  e.target.value = '';
 };
