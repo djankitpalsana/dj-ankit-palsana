@@ -5,9 +5,6 @@ document.querySelector('.eq').innerHTML = Array.from({ length: 24 }, (_, i) => `
 
 const PLAYLISTS = ['Hariyanvi Song', 'Rajasthani Song', 'Old Hindi Song', 'New Hindi Song', 'Panjabi Song'];
 let songs = [], current = 'All';
-PLAYLISTS.forEach(p => $id('upList').add(new Option(p, p)));
-$id('upList').add(new Option('— Playlist chuno —', ''), 0);
-$id('upList').value = '';
 for (const p of ['All', ...PLAYLISTS]) {
   const b = document.createElement('button');
   b.textContent = p; b.dataset.p = p;
@@ -88,7 +85,7 @@ $id('upForm').onsubmit = async e => {
       await put('songs.json', await base64(new Blob([JSON.stringify(list, null, 2)])), 'Update song list', meta.sha);
     }
     status.textContent = '✔ Upload ho gaya! 1-2 minute me website par dikhega.';
-    $id('upFile').value = ''; $id('upTitle').value = '';
+    $id('upFile').value = ''; $id('drop').textContent = '🎵 MP3 yahan drag & drop karo, ya neeche se file chuno'; $id('upTitle').value = '';
   } catch (err) { status.textContent = '✖ ' + err.message; }
   btn.disabled = false;
 };
@@ -110,3 +107,19 @@ $id('logoFile').onchange = async e => {
   } catch (err) { status.textContent = '✖ ' + err.message; }
   e.target.value = '';
 };
+
+// ---------- Drag & drop ----------
+const drop = $id('drop'), form = $id('upForm');
+['dragover', 'drop'].forEach(t => addEventListener(t, e => e.preventDefault()));
+form.ondragover = () => drop.classList.add('over');
+form.ondragleave = e => { if (!form.contains(e.relatedTarget)) drop.classList.remove('over'); };
+form.ondrop = e => {
+  drop.classList.remove('over');
+  const mp3 = new DataTransfer();
+  [...e.dataTransfer.files].filter(f => /\.mp3$/i.test(f.name)).forEach(f => mp3.items.add(f));
+  if (!mp3.files.length) return $id('upStatus').textContent = 'Sirf MP3 file drop karo.';
+  $id('upFile').files = mp3.files;
+  drop.textContent = '✔ ' + [...mp3.files].map(f => f.name).join(', ');
+  $id('upStatus').textContent = 'Ab playlist select karke Upload dabao.';
+};
+$id('upFile').addEventListener('change', () => drop.textContent = '🎵 MP3 yahan drag & drop karo, ya neeche se file chuno');

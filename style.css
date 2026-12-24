@@ -44,3 +44,5 @@ footer{text-align:center;padding:30px;color:var(--m);border-top:1px solid var(--
 .chlogo.big{display:block;width:140px;height:140px;margin:0 auto 20px;border:3px solid var(--a)}
 #tabs{display:flex;flex-wrap:wrap;margin-bottom:8px}
 li small{color:var(--m)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:28px 12px;text-align:center;color:var(--m);margin:6px 0}
+#drop.over{border-color:var(--b);color:var(--t)}
