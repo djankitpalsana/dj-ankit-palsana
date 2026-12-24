@@ -123,3 +123,30 @@ form.ondrop = e => {
   $id('upStatus').textContent = 'Ab playlist select karke Upload dabao.';
 };
 $id('upFile').addEventListener('change', () => drop.textContent = '🎵 MP3 yahan drag & drop karo, ya neeche se file chuno');
+
+// ---------- Latest YouTube videos ----------
+async function loadVideos() {
+  // raw link se nayi list turant milti hai, local file backup hai
+  const urls = ['https://raw.githubusercontent.com/djankitpalsana/dj-ankit-palsana/main/videos.json', 'videos.json'];
+  for (const url of urls) {
+    try {
+      const res = await fetch(url + '?t=' + Date.now());
+      if (!res.ok) continue;
+      const videos = await res.json();
+      if (!videos.length) continue;
+      const frame = document.querySelector('.video iframe');
+      const embed = id => `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
+      frame.src = embed(videos[0].id);
+      for (const v of videos) {
+        const b = document.createElement('button'), img = document.createElement('img'), title = document.createElement('span');
+        img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`; img.alt = ''; img.loading = 'lazy';
+        title.textContent = v.title;
+        b.onclick = () => { frame.src = embed(v.id) + '?autoplay=1'; frame.scrollIntoView({ block: 'center' }); };
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        b.append(img, title); $id('videoList').append(b);
+      }
+      return;
+    } catch {}
+  }
+}
+loadVideos();
