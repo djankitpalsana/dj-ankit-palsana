@@ -90,24 +90,6 @@ $id('upForm').onsubmit = async e => {
   btn.disabled = false;
 };
 
-// ---------- Channel logo ----------
-$id('logoFile').onchange = async e => {
-  const f = e.target.files[0], status = $id('upStatus');
-  if (!f) return;
-  if (!$id('ghRepo').value || !$id('ghToken').value) return status.textContent = 'Pehle repo aur token bharo, phir logo chuno.';
-  status.textContent = 'Logo upload ho raha hai...';
-  try {
-    const img = await createImageBitmap(f), c = document.createElement('canvas'), side = Math.min(img.width, img.height);
-    c.width = c.height = 400;
-    c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 400, 400);
-    const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
-    const old = await gh('logo.png').catch(() => ({}));
-    await put('logo.png', await base64(blob), 'Update logo', old.sha);
-    status.textContent = '✔ Logo lag gaya! 1-2 minute me dikhega.';
-  } catch (err) { status.textContent = '✖ ' + err.message; }
-  e.target.value = '';
-};
-
 // ---------- Drag & drop ----------
 const drop = $id('drop'), form = $id('upForm');
 ['dragover', 'drop'].forEach(t => addEventListener(t, e => e.preventDefault()));
