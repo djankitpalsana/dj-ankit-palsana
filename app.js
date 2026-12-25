@@ -26,8 +26,12 @@ function showSongs() {
     name.textContent = s.title; play.textContent = '▶'; play.setAttribute('aria-label', 'Play ' + s.title);
     dl.textContent = '⬇'; dl.className = 'btn'; dl.href = s.url; dl.download = '';
     play.dataset.url = s.url;
-    play.onclick = () => { list.querySelectorAll('li').forEach(x => x.classList.remove('on')); li.classList.add('on'); player.src = s.url; player.play(); };
-    li.append(play, name, dl); list.append(li);
+    play.onclick = () => { list.querySelectorAll('li').forEach(x => x.classList.remove('on')); li.classList.add('on'); player.src = s.url; player.play();
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'DJ Ankit Palsana', artwork: [{ src: 'cover.jpg', sizes: '400x400', type: 'image/jpeg' }] });
+    };
+    const art = document.createElement('img');
+    art.src = 'logo.png'; art.alt = ''; art.className = 'art';
+    li.append(art, play, name, dl); list.append(li);
   }
 }
 function setSongs(data) {
@@ -78,7 +82,7 @@ $id('upForm').onsubmit = async e => {
       status.textContent = `Upload ho raha hai ${i + 1}/${files.length}...`;
       const title = (files.length === 1 && $id('upTitle').value.trim()) || f.name.replace(/\.mp3$/i, '');
       const file = `songs/${Date.now()}-${f.name.toLowerCase().replace(/\.mp3$/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 50)}.mp3`;
-      await put(file, await base64(f), 'Add song: ' + title);
+      await put(file, await base64(await addCover(f, title)), 'Add song: ' + title);
       const meta = await gh('songs.json');
       const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
       list.unshift({ title, file, playlist });
@@ -132,3 +136,23 @@ async function loadVideos() {
   }
 }
 loadVideos();
+
+// ---------- MP3 ke andar logo (ID3 cover photo) ----------
+async function addCover(file, title) {
+  const art = new Uint8Array(await (await fetch('cover.jpg')).arrayBuffer());
+  let data = new Uint8Array(await file.arrayBuffer());
+  if (String.fromCharCode(...data.slice(0, 3)) === 'ID3') { // purana tag hatao
+    const size = data.slice(6, 10).reduce((n, b) => (n << 7) | b, 0);
+    data = data.slice(10 + size + (data[5] & 16 ? 10 : 0));
+  }
+  const bytes = s => [...s].map(c => c.charCodeAt(0));
+  const utf16 = s => [0xff, 0xfe, ...[...Array(s.length)].flatMap((_, i) => [s.charCodeAt(i) & 255, s.charCodeAt(i) >> 8])];
+  const frame = (id, body) => { const n = body.length; return [...bytes(id), n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255, 0, 0, ...body]; };
+  const frames = [
+    ...frame('TIT2', [1, ...utf16(title)]),
+    ...frame('TPE1', [0, ...bytes('DJ Ankit Palsana')]),
+    ...frame('APIC', [0, ...bytes('image/jpeg'), 0, 3, 0, ...art])
+  ];
+  const n = frames.length, head = [...bytes('ID3'), 3, 0, 0, (n >> 21) & 127, (n >> 14) & 127, (n >> 7) & 127, n & 127];
+  return new Blob([new Uint8Array(head), new Uint8Array(frames), data], { type: 'audio/mpeg' });
+}
