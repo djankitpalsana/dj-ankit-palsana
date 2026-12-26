@@ -167,3 +167,18 @@ function showPage() {
 }
 addEventListener('hashchange', showPage);
 showPage();
+
+// Phone me side se swipe / back karne par seedha Home aata hai
+const inSection = () => !!document.querySelector('section.show');
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !inSection()) return;
+  e.preventDefault();
+  if (a.hash === '#home') window.history.back();
+  else location.replace(a.hash); // section badalne par history nahi badhti
+});
+if (inSection() && window.history.length === 1) { // link se seedha section khula ho
+  const hash = location.hash;
+  window.history.replaceState(null, '', location.pathname);
+  window.history.pushState(null, '', hash);
+}
