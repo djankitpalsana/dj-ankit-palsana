@@ -172,3 +172,5 @@ body:not([data-page=home]) footer{display:block;border:0;font-size:.85rem}
 #tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 0}
 #tabs button{white-space:nowrap;flex:none;border-radius:99px;font-size:.85rem}
 #install{width:100%;max-width:360px;margin-top:12px;border-radius:99px;border-color:var(--b)}#install[hidden]{display:none}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 0}
+.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--a)}
