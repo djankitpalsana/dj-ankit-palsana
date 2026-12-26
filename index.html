@@ -17,12 +17,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#09070f">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <nav>
   <a class="logo" href="#home"><img class="chlogo" src="logo.png" alt="" onerror="this.remove()">DJ ANKIT <b>PALSANA</b></a>
-  <div><a href="#home">Home</a><a href="#songs">Songs</a><a href="#videos">Videos</a><a href="#mixer">Mixer</a><a href="#editor">Editor</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#upload" class="owner">Upload</a></div>
+  <div><a href="#home">Home</a><a href="#songs">Songs</a><a href="#videos">Videos</a><a href="#mixer">Mixer</a><a href="#editor">Editor</a><a href="#convert">Video→MP3</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#upload" class="owner">Upload</a></div>
 </nav>
 
 <header id="home">
@@ -31,7 +31,7 @@
   <h1>DJ ANKIT<br><span>PALSANA</span></h1>
   <p>Remix • Mixing • Editing</p>
   <a class="btn hot" href="https://www.youtube.com/@DjAnkitPalsana?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-  <div class="menu"><a class="btn" href="#songs">🎵 Songs</a><a class="btn" href="#videos">▶ Videos</a><a class="btn" href="#mixer">🎛 Mixer</a><a class="btn" href="#editor">✂ Editor</a><a class="btn" href="#about">ℹ About</a><a class="btn" href="#contact">✉ Contact</a><button class="btn" id="install" hidden>📲 App Install</button><a class="btn owner" href="#upload">⬆ Upload</a></div>
+  <div class="menu"><a class="btn" href="#songs">🎵 Songs</a><a class="btn" href="#videos">▶ Videos</a><a class="btn" href="#mixer">🎛 Mixer</a><a class="btn" href="#editor">✂ Editor</a><a class="btn" href="#convert">🎞 Video→MP3</a><a class="btn" href="#about">ℹ About</a><a class="btn" href="#contact">✉ Contact</a><button class="btn" id="install" hidden>📲 App Install</button><a class="btn owner" href="#upload">⬆ Upload</a></div>
 </header>
 
 <section id="songs">
@@ -94,6 +94,15 @@
   </form>
 </section>
 
+<section id="convert">
+  <h2>Video se MP3</h2>
+  <p class="hint">Apni video file chuno (ek ya kai). MP3 aapke phone/PC me hi banti hai.</p>
+  <input type="file" id="vidFiles" accept="video/*,audio/*" multiple>
+  <p id="vidStatus" class="hint" role="status"></p>
+  <ul id="vidList"></ul>
+  <button class="btn hot owner" id="toUpload" hidden>⬆ Sab MP3 Upload me bhejo</button>
+</section>
+
 <section id="about">
   <h2>About</h2>
   <p>DJ Ankit Palsana Rajasthani, Hariyanvi, Old Hindi, New Hindi aur Panjabi gaano ke DJ remix banate hain.</p>
@@ -115,7 +124,7 @@
 
 <footer>© <span id="year"></span> DJ Ankit Palsana · <a href="https://www.youtube.com/@DjAnkitPalsana" target="_blank" rel="noopener">YouTube</a></footer>
 <script src="lame.min.js"></script>
-<script src="audio.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="audio.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

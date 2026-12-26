@@ -246,3 +246,35 @@ $id('install').onclick = () => { installEvent?.prompt(); $id('install').hidden =
 bg.insertAdjacentHTML('beforeend',
   `<section-bg class="about">${many(24, () => `<s style="left:${rand(0, 95)}%;top:${rand(0, 95)}%;font-size:${rand(10, 28)}px;${timing(2, 6)}">✦</s>`)}</section-bg>`
   + `<section-bg class="contact">${many(10, () => `<s style="left:${rand(0, 90)}%;font-size:${rand(18, 36)}px;${timing(8, 16)}">✉</s>`)}</section-bg>`);
+
+// ---------- Video se MP3 ----------
+let converted = [];
+$id('vidFiles').onchange = async e => {
+  const files = [...e.target.files], status = $id('vidStatus'), input = e.target;
+  if (!files.length) return;
+  input.disabled = true; converted = []; $id('vidList').textContent = ''; $id('toUpload').hidden = true;
+  const failed = [];
+  for (const [i, f] of files.entries()) {
+    status.textContent = `MP3 ban raha hai ${i + 1}/${files.length}: ${f.name} (thoda ruko)`;
+    await new Promise(ok => setTimeout(ok, 60));
+    try {
+      const sound = await audioCtx().decodeAudioData(await f.arrayBuffer());
+      const mp3 = new File([toMp3(sound)], f.name.replace(/\.\w+$/, '') + '.mp3', { type: 'audio/mpeg' });
+      converted.push(mp3);
+      const li = document.createElement('li'), name = document.createElement('span'), save = document.createElement('button');
+      name.textContent = mp3.name; save.textContent = '⬇ MP3'; save.onclick = () => download(mp3, mp3.name);
+      li.append(name, save); $id('vidList').append(li);
+    } catch { failed.push(f.name); }
+  }
+  status.textContent = `✔ ${converted.length} MP3 ban gayi.` + (failed.length ? ` Ye file nahi bani: ${failed.join(', ')}` : '');
+  $id('toUpload').hidden = !converted.length;
+  input.disabled = false;
+};
+$id('toUpload').onclick = () => {
+  const list = new DataTransfer(); converted.forEach(f => list.items.add(f));
+  $id('upFile').files = list.files;
+  $id('drop').textContent = '✔ ' + converted.map(f => f.name).join(', ');
+  $id('upStatus').textContent = 'Playlist select karke Upload dabao.';
+  location.replace('#upload');
+};
+bg.insertAdjacentHTML('beforeend', `<section-bg class="convert">${many(14, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎵</s>`)}</section-bg>`);
