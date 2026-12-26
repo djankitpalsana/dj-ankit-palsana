@@ -31,7 +31,13 @@ function showSongs() {
     art.src = 'logo.png'; art.alt = ''; art.className = 'art';
     li.dataset.url = s.url; li.classList.toggle('on', s.url === playing);
     play.onclick = () => { queue = found; playSong(s); };
-    li.append(art, play, name, share, dl); list.append(li);
+    li.append(art, play, name, share, dl);
+    for (const [icon, label, fn] of [['✏', 'Edit ', editSong], ['🗑', 'Delete ', deleteSong]]) {
+      const b = document.createElement('button');
+      b.textContent = icon; b.className = 'owner'; b.setAttribute('aria-label', label + s.title);
+      b.onclick = () => fn(s); li.append(b);
+    }
+    list.append(li);
   }
 }
 
@@ -74,7 +80,7 @@ function openShared() {
 }
 
 function setSongs(data) {
-  songs = data.map(s => ({ title: s.title, playlist: s.playlist, url: s.file.split('/').map(encodeURIComponent).join('/') }));
+  songs = data.map(s => ({ title: s.title, playlist: s.playlist, file: s.file, url: s.file.split('/').map(encodeURIComponent).join('/') }));
   showSongs();
   openShared();
   document.querySelectorAll('.deck select').forEach(sel => { sel.length = 1; songs.forEach(s => sel.add(new Option(s.title, s.url))); });
@@ -279,3 +285,56 @@ $id('toUpload').onclick = () => {
 };
 bg.insertAdjacentHTML('beforeend', `<section-bg class="vedit">${many(12, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎬</s>`)}</section-bg>`);
 bg.insertAdjacentHTML('beforeend', `<section-bg class="convert">${many(14, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎵</s>`)}</section-bg>`);
+
+// ---------- Owner: gaana edit / delete ----------
+function ready() {
+  if ($id('ghRepo').value.trim() && $id('ghToken').value.trim()) return true;
+  alert('Pehle Upload page par repo aur token daalo.');
+  location.replace('#upload');
+  return false;
+}
+// songs.json ko GitHub se padh kar badlo aur wapas save karo
+async function changeList(message, change) {
+  const meta = await gh('songs.json');
+  const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+  change(list);
+  await put('songs.json', await base64(new Blob([JSON.stringify(list, null, 2)])), message, meta.sha);
+  setSongs(list);
+}
+let managing = false;
+async function manage(work, done) {
+  const status = $id('manageStatus');
+  if (managing) return;
+  managing = true; status.textContent = 'Save ho raha hai...';
+  try { await work(); status.textContent = done; }
+  catch (err) { status.textContent = '✖ ' + err.message; }
+  managing = false;
+}
+function editSong(s) {
+  if (!ready()) return;
+  const box = $id('editBox'), select = $id('edList2');
+  select.length = 0; select.add(new Option('— Koi playlist nahi —', ''));
+  PLAYLISTS.forEach(p => select.add(new Option(p, p)));
+  $id('edName2').value = s.title; select.value = s.playlist || ''; box.returnValue = '';
+  box.onclose = () => {
+    const title = $id('edName2').value.trim();
+    if (box.returnValue !== 'save' || !title) return;
+    manage(() => changeList('Edit song: ' + title, list => {
+      const item = list.find(x => x.file === s.file);
+      if (!item) throw new Error('Gaana list me nahi mila, page refresh karo');
+      item.title = title; item.playlist = select.value;
+    }), '✔ Save ho gaya.');
+  };
+  box.showModal();
+}
+function deleteSong(s) {
+  if (!ready() || !confirm(`"${s.title}" hamesha ke liye delete karein?`)) return;
+  manage(async () => {
+    await changeList('Delete song: ' + s.title, list => {
+      const i = list.findIndex(x => x.file === s.file);
+      if (i >= 0) list.splice(i, 1);
+    });
+    const info = await gh(s.file);
+    await gh(s.file, { method: 'DELETE', body: JSON.stringify({ message: 'Delete file: ' + s.title, sha: info.sha }) });
+  }, '✔ Gaana delete ho gaya.');
+}

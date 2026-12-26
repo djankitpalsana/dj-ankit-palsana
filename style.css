@@ -114,3 +114,8 @@ li{gap:6px}li button,li .btn{padding:8px 10px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .grid label{font-size:.8rem;color:var(--m)}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;min-width:0}legend{padding:0 6px;font-weight:700}
+dialog{margin:auto;width:min(92vw,400px);background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:18px}
+dialog::backdrop{background:#000a}
+.is-owner li{flex-wrap:wrap}.is-owner li span{flex-basis:45%}
+#counter{text-align:center;padding:10px}
+body:not([data-page=home]) #counter{display:none}

@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#09070f">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <nav>
@@ -34,8 +34,11 @@
   <div class="menu"><a class="btn" href="#songs">🎵 Songs</a><a class="btn" href="#videos">▶ Videos</a><a class="btn" href="#mixer">🎛 Mixer</a><a class="btn" href="#editor">✂ Song Editor</a><a class="btn" href="#vedit">🎬 Video Editor</a><a class="btn" href="#convert">🎞 Video→MP3</a><a class="btn" href="#about">ℹ About</a><a class="btn" href="#contact">✉ Contact</a><button class="btn" id="install" hidden>📲 App Install</button><a class="btn owner" href="#upload">⬆ Upload</a></div>
 </header>
 
+<div id="counter"><a href="https://hits.sh/djankitpalsana.github.io/dj-ankit-palsana/" target="_blank" rel="noopener"><img src="https://hits.sh/djankitpalsana.github.io/dj-ankit-palsana.svg?label=visits&amp;color=ff2d75" alt="Website visits" onerror="this.parentNode.parentNode.remove()"></a></div>
+
 <section id="songs">
   <h2>Playlists</h2>
+  <p id="manageStatus" class="hint" role="status"></p>
   <div id="tabs" role="group" aria-label="Playlist"></div>
   <input type="search" id="search" placeholder="Song search karo...">
   <ul id="songList"></ul>
@@ -157,10 +160,19 @@
   <audio id="player" controls></audio>
 </div>
 
+<dialog id="editBox">
+  <form method="dialog">
+    <h3>Gaana edit karo</h3>
+    <label class="hint">Naam<input id="edName2" required></label>
+    <label class="hint">Playlist<select id="edList2"></select></label>
+    <button value="save" class="hot">✔ Save</button><button value="cancel" formnovalidate>Cancel</button>
+  </form>
+</dialog>
+
 <footer>© <span id="year"></span> DJ Ankit Palsana · <a href="https://www.youtube.com/@DjAnkitPalsana" target="_blank" rel="noopener">YouTube</a></footer>
 <script src="lame.min.js"></script>
-<script src="audio.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="video.js?v=15"></script>
+<script src="audio.js?v=16"></script>
+<script src="app.js?v=16"></script>
+<script src="video.js?v=16"></script>
 </body>
 </html>
