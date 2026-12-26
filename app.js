@@ -338,3 +338,5 @@ function deleteSong(s) {
     await gh(s.file, { method: 'DELETE', body: JSON.stringify({ message: 'Delete file: ' + s.title, sha: info.sha }) });
   }, '✔ Gaana delete ho gaya.');
 }
+// phone par upar ki patti me khula hua page saamne rahe
+addEventListener('hashchange', () => document.querySelector('nav a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' }));

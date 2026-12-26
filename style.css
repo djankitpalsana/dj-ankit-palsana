@@ -119,3 +119,26 @@ dialog::backdrop{background:#000a}
 .is-owner li{flex-wrap:wrap}.is-owner li span{flex-basis:45%}
 #counter{text-align:center;padding:10px}
 body:not([data-page=home]) #counter{display:none}
+/* ---------- Phone layout ---------- */
+@media(max-width:600px){
+  nav{flex-wrap:nowrap;flex-direction:column;gap:6px;padding:10px 14px}
+  nav div{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+  nav div::-webkit-scrollbar{display:none}
+  nav div a{white-space:nowrap;padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:.85rem}
+  nav div a.active{border-color:var(--a)}
+  /* home par neeche bade button hain, upar wale ki zaroorat nahi */
+  body[data-page=home] nav{display:none}
+  header{min-height:100dvh;padding:20px 18px}
+  .chlogo.big{width:120px;height:120px;margin-bottom:10px}
+  .eq{height:34px;margin-bottom:10px;overflow:hidden}
+  h1{font-size:2.7rem;letter-spacing:-1px}
+  header p{margin:10px 0 14px;font-size:.85rem;letter-spacing:3px}
+  header>.btn{width:100%;max-width:340px;text-align:center}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin-top:8px}
+  .menu .btn{min-width:0;margin:0;padding:11px 6px;text-align:center;font-size:.9rem}
+  .menu .btn[hidden]{display:none}
+  body[data-page=home] .bg>div{opacity:.12;height:70px}
+  section{padding:28px 16px}
+  h2{font-size:1.6rem}
+}
+@media(max-width:600px){.menu .owner{grid-column:1/-1}}
