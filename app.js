@@ -25,26 +25,61 @@ function showSongs() {
     const li = document.createElement('li'), name = document.createElement('span'), play = document.createElement('button'), dl = document.createElement('a');
     name.textContent = s.title; play.textContent = '▶'; play.setAttribute('aria-label', 'Play ' + s.title);
     dl.textContent = '⬇'; dl.className = 'btn'; dl.href = s.url; dl.download = '';
-    play.dataset.url = s.url;
-    play.onclick = () => { list.querySelectorAll('li').forEach(x => x.classList.remove('on')); li.classList.add('on'); player.src = s.url; player.play();
-      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'DJ Ankit Palsana', artwork: [{ src: 'cover.jpg', sizes: '400x400', type: 'image/jpeg' }] });
-    };
-    const art = document.createElement('img');
+    const share = document.createElement('button'), art = document.createElement('img');
+    share.textContent = '🔗'; share.setAttribute('aria-label', 'Share ' + s.title);
+    share.onclick = () => shareLink(s.title, location.origin + location.pathname + '?song=' + s.url);
     art.src = 'logo.png'; art.alt = ''; art.className = 'art';
-    li.append(art, play, name, dl); list.append(li);
+    li.dataset.url = s.url; li.classList.toggle('on', s.url === playing);
+    play.onclick = () => { queue = found; playSong(s); };
+    li.append(art, play, name, share, dl); list.append(li);
   }
 }
+
+// ---------- Player ----------
+let queue = [], playing = null, shuffle = false;
+function playSong(s) {
+  playing = s.url; player.src = s.url; player.play().catch(() => {});
+  $id('bar').hidden = false; $id('now').textContent = s.title; document.body.classList.add('has-bar');
+  $id('songList').querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.url === playing));
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'DJ Ankit Palsana', artwork: [{ src: 'cover.jpg', sizes: '400x400', type: 'image/jpeg' }] });
+}
+function step(dir) {
+  if (!queue.length) return;
+  const i = queue.findIndex(s => s.url === playing);
+  let n = (i + dir + queue.length) % queue.length;
+  if (shuffle && queue.length > 1) do n = Math.floor(Math.random() * queue.length); while (n === i);
+  playSong(queue[n]);
+}
+$id('next').onclick = () => step(1);
+$id('prev').onclick = () => step(-1);
+player.onended = () => step(1);
+$id('shuffle').onclick = e => { shuffle = !shuffle; e.target.classList.toggle('hot', shuffle); e.target.setAttribute('aria-pressed', shuffle); };
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('nexttrack', () => step(1));
+  navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
+}
+async function shareLink(title, url) {
+  if (navigator.share) return navigator.share({ title, url }).catch(() => {});
+  open('https://wa.me/?text=' + encodeURIComponent(title + ' ' + url), '_blank', 'noopener');
+}
+$id('shareSite').onclick = () => shareLink('DJ Ankit Palsana', location.origin + location.pathname);
+// share wale link se aaye to wahi gaana khulo
+let sharedDone = false;
+function openShared() {
+  const want = new URLSearchParams(location.search).get('song');
+  if (!want || sharedDone) return;
+  const found = songs.find(s => s.url === want || decodeURIComponent(s.url) === want);
+  if (!found) return;
+  sharedDone = true; queue = songs; location.hash = 'songs'; playSong(found);
+}
+
 function setSongs(data) {
   songs = data.map(s => ({ title: s.title, playlist: s.playlist, url: s.file.split('/').map(encodeURIComponent).join('/') }));
   showSongs();
+  openShared();
   document.querySelectorAll('.deck select').forEach(sel => { sel.length = 1; songs.forEach(s => sel.add(new Option(s.title, s.url))); });
 }
 $id('search').oninput = showSongs;
-// song khatam hone par playlist ka agla song
-player.onended = () => {
-  const b = $id('songList').querySelector('li.on')?.nextElementSibling?.querySelector('button');
-  if (b) b.click();
-};
 fetch('songs.json?t=' + Date.now()).then(r => r.json()).then(setSongs).catch(() => setSongs([]));
 
 // ---------- Upload ----------
@@ -200,3 +235,14 @@ bg.insertAdjacentHTML('beforeend',
   + `<section-bg class="mixer">${many(6, i => `<em style="left:${i % 2 ? rand(60, 85) : rand(-10, 20)}%;top:${i * 16}%;width:${rand(90, 200)}px;${timing(5, 12)}"></em>`)}</section-bg>`
   + `<section-bg class="editor">${many(4, i => `<svg viewBox="0 0 800 100" preserveAspectRatio="none" style="top:${18 + i * 20}%;animation-duration:${5 + i * 2}s"><path d="${wave}"/></svg>`)}</section-bg>`
   + `<section-bg class="upload">${many(18, () => `<s style="left:${rand(0, 95)}%;font-size:${rand(16, 40)}px;${timing(3, 8)}">⬆</s>`)}</section-bg>`);
+
+// ---------- Owner mode, App install ----------
+// ?owner wale link se ek baar kholo, phir is phone/PC par Upload dikhta rahega
+if (new URLSearchParams(location.search).has('owner')) store.set('owner', '1');
+if (new URLSearchParams(location.search).has('owner') || store.get('owner') || store.get('token')) document.body.classList.add('is-owner');
+let installEvent;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $id('install').hidden = false; });
+$id('install').onclick = () => { installEvent?.prompt(); $id('install').hidden = true; };
+bg.insertAdjacentHTML('beforeend',
+  `<section-bg class="about">${many(24, () => `<s style="left:${rand(0, 95)}%;top:${rand(0, 95)}%;font-size:${rand(10, 28)}px;${timing(2, 6)}">✦</s>`)}</section-bg>`
+  + `<section-bg class="contact">${many(10, () => `<s style="left:${rand(0, 90)}%;font-size:${rand(18, 36)}px;${timing(8, 16)}">✉</s>`)}</section-bg>`);

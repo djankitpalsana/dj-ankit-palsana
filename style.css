@@ -90,3 +90,18 @@ section-bg{display:none;position:absolute;inset:0}
 .editor svg:nth-child(even){stroke:var(--b);animation-direction:reverse}
 @keyframes flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){section-bg{display:none!important}}
+.owner{display:none!important}.is-owner .owner{display:inline-block!important}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#151120f5;border-top:1px solid var(--line);padding:8px 12px}
+#bar[hidden]{display:none}#bar .row{display:flex;align-items:center;gap:4px;max-width:700px;margin:auto}
+#now{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-left:6px}
+#bar button{padding:6px 10px}#bar audio{display:block;max-width:700px;margin:6px auto 0;height:36px}
+body.has-bar{padding-bottom:110px}
+li{gap:6px}li button,li .btn{padding:8px 10px;margin:0}
+#about p{margin-bottom:12px}
+/* animation halka */
+.bg{opacity:.7}
+[data-page=about] section-bg.about,[data-page=contact] section-bg.contact{display:block}
+.about s,.contact s{position:absolute;text-decoration:none;animation:infinite}
+.about s{color:var(--b);animation-name:twinkle;animation-direction:alternate}
+.contact s{bottom:-50px;color:var(--a);opacity:.4;animation-name:up;animation-timing-function:linear}
+@keyframes twinkle{from{opacity:0;transform:scale(.4)}to{opacity:.6;transform:scale(1)}}
