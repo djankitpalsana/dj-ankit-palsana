@@ -17,12 +17,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#09070f">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <nav>
   <a class="logo" href="#home"><img class="chlogo" src="logo.png" alt="" onerror="this.remove()">DJ ANKIT <b>PALSANA</b></a>
-  <div><a href="#home">Home</a><a href="#songs">Songs</a><a href="#videos">Videos</a><a href="#mixer">Mixer</a><a href="#editor">Editor</a><a href="#convert">Video→MP3</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#upload" class="owner">Upload</a></div>
+  <div><a href="#home">Home</a><a href="#songs">Songs</a><a href="#videos">Videos</a><a href="#mixer">Mixer</a><a href="#editor">Editor</a><a href="#vedit">Video Editor</a><a href="#convert">Video→MP3</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#upload" class="owner">Upload</a></div>
 </nav>
 
 <header id="home">
@@ -31,7 +31,7 @@
   <h1>DJ ANKIT<br><span>PALSANA</span></h1>
   <p>Remix • Mixing • Editing</p>
   <a class="btn hot" href="https://www.youtube.com/@DjAnkitPalsana?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-  <div class="menu"><a class="btn" href="#songs">🎵 Songs</a><a class="btn" href="#videos">▶ Videos</a><a class="btn" href="#mixer">🎛 Mixer</a><a class="btn" href="#editor">✂ Editor</a><a class="btn" href="#convert">🎞 Video→MP3</a><a class="btn" href="#about">ℹ About</a><a class="btn" href="#contact">✉ Contact</a><button class="btn" id="install" hidden>📲 App Install</button><a class="btn owner" href="#upload">⬆ Upload</a></div>
+  <div class="menu"><a class="btn" href="#songs">🎵 Songs</a><a class="btn" href="#videos">▶ Videos</a><a class="btn" href="#mixer">🎛 Mixer</a><a class="btn" href="#editor">✂ Editor</a><a class="btn" href="#vedit">🎬 Video Editor</a><a class="btn" href="#convert">🎞 Video→MP3</a><a class="btn" href="#about">ℹ About</a><a class="btn" href="#contact">✉ Contact</a><button class="btn" id="install" hidden>📲 App Install</button><a class="btn owner" href="#upload">⬆ Upload</a></div>
 </header>
 
 <section id="songs">
@@ -94,6 +94,28 @@
   </form>
 </section>
 
+<section id="vedit">
+  <h2>Video Editor</h2>
+  <p class="hint">Video kaato, gaana lagao, naam aur logo jodo. Photo + MP3 se bhi video ban sakti hai.</p>
+  <label class="hint">Video ya photo<input type="file" id="vFile" accept="video/*,image/*"></label>
+  <label class="hint">Gaana / MP3 (optional)<input type="file" id="vMusic" accept="audio/*"></label>
+  <canvas id="vCanvas" width="1280" height="720"></canvas>
+  <div class="grid">
+    <label>Start (second)<input type="number" id="vStart" min="0" step="0.1" value="0"></label>
+    <label>End (second)<input type="number" id="vEnd" min="0" step="0.1"></label>
+    <label>Size<select id="vRatio"><option value="">Original</option><option value="16:9">YouTube 16:9</option><option value="9:16">Shorts / Reels 9:16</option><option value="1:1">Square 1:1</option></select></label>
+    <label>Fit<select id="vFit"><option value="fit">Poora dikhao</option><option value="fill">Screen bharo (crop)</option></select></label>
+    <label>Filter<select id="vFilter"><option value="none">Normal</option><option value="brightness(1.15) contrast(1.1)">Bright</option><option value="saturate(1.7)">Colorful</option><option value="grayscale(1)">Black &amp; White</option><option value="sepia(.8)">Vintage</option><option value="hue-rotate(90deg)">DJ Color</option></select></label>
+    <label>Speed<select id="vSpeed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label>
+    <label>Video ki awaaz<input type="range" id="vOrig" min="0" max="1" step="0.05" value="1"></label>
+    <label>Gaane ki awaaz<input type="range" id="vMusicVol" min="0" max="1" step="0.05" value="1"></label>
+  </div>
+  <input id="vText" placeholder="Video par likhne wala naam / text" maxlength="60">
+  <label class="check"><input type="checkbox" id="vLogo" checked> Channel logo lagao</label>
+  <button id="vPlay">▶ Preview</button><button id="vStop">■ Stop</button><button id="vExport" class="hot">⬇ Video Export</button>
+  <p id="vStatus" class="hint" role="status"></p>
+</section>
+
 <section id="convert">
   <h2>Video se MP3</h2>
   <p class="hint">Apni video file chuno (ek ya kai). MP3 aapke phone/PC me hi banti hai.</p>
@@ -124,7 +146,8 @@
 
 <footer>© <span id="year"></span> DJ Ankit Palsana · <a href="https://www.youtube.com/@DjAnkitPalsana" target="_blank" rel="noopener">YouTube</a></footer>
 <script src="lame.min.js"></script>
-<script src="audio.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="audio.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="video.js?v=14"></script>
 </body>
 </html>

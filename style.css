@@ -108,3 +108,8 @@ li{gap:6px}li button,li .btn{padding:8px 10px;margin:0}
 [data-page=convert] section-bg.convert{display:block}
 .convert s{position:absolute;text-decoration:none;animation:twinkle infinite alternate}
 .owner[hidden]{display:none!important}
+[data-page=vedit] section-bg.vedit{display:block}
+.vedit s{position:absolute;text-decoration:none;opacity:.3;animation:twinkle infinite alternate}
+#vCanvas{width:auto;height:auto;max-width:100%;max-height:60vh;display:block;margin:10px auto;cursor:default;touch-action:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.grid label{font-size:.8rem;color:var(--m)}

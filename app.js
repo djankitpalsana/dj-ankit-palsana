@@ -277,4 +277,5 @@ $id('toUpload').onclick = () => {
   $id('upStatus').textContent = 'Playlist select karke Upload dabao.';
   location.replace('#upload');
 };
+bg.insertAdjacentHTML('beforeend', `<section-bg class="vedit">${many(12, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎬</s>`)}</section-bg>`);
 bg.insertAdjacentHTML('beforeend', `<section-bg class="convert">${many(14, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎵</s>`)}</section-bg>`);
