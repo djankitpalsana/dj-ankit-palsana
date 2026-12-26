@@ -59,3 +59,15 @@ header{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-it
 .menu .btn{min-width:130px}
 nav div a.active{color:var(--a)}
 nav div{gap:12px;font-size:.92rem}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg b{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,#ff2d7555,transparent 65%);top:-20vmax;left:-25vmax;animation:drift 12s ease-in-out infinite alternate}
+.bg b:nth-child(2){background:radial-gradient(circle,#19e3ff44,transparent 65%);top:auto;left:auto;right:-30vmax;bottom:-25vmax;animation-duration:15s;animation-direction:alternate-reverse}
+.bg b:nth-child(3){background:radial-gradient(circle,#8b3dff55,transparent 65%);top:30vh;left:20vw;animation-duration:18s}
+@keyframes drift{to{transform:translate(18vw,14vh) scale(1.25)}}
+.bg span{position:absolute;bottom:-50px;color:var(--b);opacity:0;animation:rise linear infinite}
+.bg span:nth-of-type(even){color:var(--a)}
+@keyframes rise{10%,80%{opacity:.55}to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.bg div{position:absolute;bottom:0;left:0;right:0;height:120px;display:flex;align-items:flex-end;gap:3px;opacity:.25}
+.bg i{flex:1;height:100%;background:linear-gradient(var(--a),var(--b));transform-origin:bottom;animation:bar ease-in-out infinite alternate}
+@keyframes bar{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.bg *{animation:none!important}.bg span{display:none}}

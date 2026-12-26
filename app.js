@@ -166,6 +166,8 @@ function showPage() {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 addEventListener('hashchange', showPage);
+// website kholte hi hamesha Home page
+if (location.hash) window.history.replaceState(null, '', location.pathname + location.search);
 showPage();
 
 // Phone me side se swipe / back karne par seedha Home aata hai
@@ -177,8 +179,12 @@ addEventListener('click', e => {
   if (a.hash === '#home') window.history.back();
   else location.replace(a.hash); // section badalne par history nahi badhti
 });
-if (inSection() && window.history.length === 1) { // link se seedha section khula ho
-  const hash = location.hash;
-  window.history.replaceState(null, '', location.pathname);
-  window.history.pushState(null, '', hash);
-}
+
+// ---------- Background animation ----------
+const bg = document.createElement('div');
+bg.className = 'bg'; bg.setAttribute('aria-hidden', 'true');
+const rand = (min, max) => (min + Math.random() * (max - min)).toFixed(2);
+bg.innerHTML = '<b></b><b></b><b></b>'
+  + Array.from({ length: 14 }, (_, i) => `<span style="left:${rand(0, 95)}%;font-size:${rand(16, 34)}px;animation-duration:${rand(9, 18)}s;animation-delay:-${rand(0, 18)}s">${'♪♫♬'[i % 3]}</span>`).join('')
+  + '<div>' + Array.from({ length: 32 }, () => `<i style="animation-duration:${rand(0.6, 1.5)}s;animation-delay:-${rand(0, 1.5)}s"></i>`).join('') + '</div>';
+document.body.prepend(bg);
