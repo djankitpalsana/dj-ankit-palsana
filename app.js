@@ -247,8 +247,20 @@ bg.insertAdjacentHTML('beforeend',
 if (new URLSearchParams(location.search).has('owner')) store.set('owner', '1');
 if (new URLSearchParams(location.search).has('owner') || store.get('owner') || store.get('token')) document.body.classList.add('is-owner');
 let installEvent;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $id('install').hidden = false; });
-$id('install').onclick = () => { installEvent?.prompt(); $id('install').hidden = true; };
+const installBtn = $id('install');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) installBtn.hidden = true; // app pehle se khuli hai
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+addEventListener('appinstalled', () => installBtn.hidden = true);
+installBtn.onclick = async () => {
+  if (installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; return; }
+  const ua = navigator.userAgent;
+  $id('installSteps').textContent =
+    /FBAN|FBAV|Instagram|; wv\)/.test(ua) ? 'Ye page kisi doosri app ke andar khula hai. Pehle ise Chrome me kholo, phir ye button dabao.'
+    : /iPhone|iPad|iPod/.test(ua) ? 'Safari me neeche Share button dabao, phir "Add to Home Screen" chuno.'
+    : 'Chrome me upar ⋮ menu dabao, phir "Add to Home screen" ya "Install app" chuno. App pehle se install ho to phone ki app list me dekho.';
+  $id('installHelp').showModal();
+};
 bg.insertAdjacentHTML('beforeend',
   `<section-bg class="about">${many(24, () => `<s style="left:${rand(0, 95)}%;top:${rand(0, 95)}%;font-size:${rand(10, 28)}px;${timing(2, 6)}">✦</s>`)}</section-bg>`
   + `<section-bg class="contact">${many(10, () => `<s style="left:${rand(0, 90)}%;font-size:${rand(18, 36)}px;${timing(8, 16)}">✉</s>`)}</section-bg>`);

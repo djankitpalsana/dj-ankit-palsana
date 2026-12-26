@@ -171,3 +171,4 @@ body:not([data-page=home]) footer{display:block;border:0;font-size:.85rem}
 @media(min-width:601px){header{padding-top:28px}h1{font-size:clamp(3rem,7vw,4.4rem)}.chlogo.big{width:120px;height:120px;margin-bottom:12px}.eq{height:40px;margin-bottom:12px;overflow:hidden}header p{margin:10px 0 18px}}
 #tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 0}
 #tabs button{white-space:nowrap;flex:none;border-radius:99px;font-size:.85rem}
+#install{width:100%;max-width:360px;margin-top:12px;border-radius:99px;border-color:var(--b)}#install[hidden]{display:none}
