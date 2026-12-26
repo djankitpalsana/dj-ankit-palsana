@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#09070f">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <nav>
@@ -105,13 +105,26 @@
     <label>End (second)<input type="number" id="vEnd" min="0" step="0.1"></label>
     <label>Size<select id="vRatio"><option value="">Original</option><option value="16:9">YouTube 16:9</option><option value="9:16">Shorts / Reels 9:16</option><option value="1:1">Square 1:1</option></select></label>
     <label>Fit<select id="vFit"><option value="fit">Poora dikhao</option><option value="fill">Screen bharo (crop)</option></select></label>
-    <label>Filter<select id="vFilter"><option value="none">Normal</option><option value="brightness(1.15) contrast(1.1)">Bright</option><option value="saturate(1.7)">Colorful</option><option value="grayscale(1)">Black &amp; White</option><option value="sepia(.8)">Vintage</option><option value="hue-rotate(90deg)">DJ Color</option></select></label>
+    <label>Filter<select id="vFilter"><option value="none">Normal</option><option value="brightness(1.15) contrast(1.1)">Bright</option><option value="saturate(1.7)">Colorful</option><option value="grayscale(1)">Black &amp; White</option><option value="sepia(.8)">Vintage</option><option value="hue-rotate(90deg)">DJ Color</option><option value="contrast(1.4) saturate(1.3)">HDR</option><option value="sepia(.35) saturate(1.4) brightness(1.05)">Warm</option><option value="hue-rotate(190deg) saturate(1.2)">Cool Blue</option><option value="hue-rotate(290deg) saturate(1.6)">Pink Neon</option><option value="brightness(.75) contrast(1.35)">Dark</option><option value="invert(1)">Negative</option><option value="blur(4px)">Blur</option></select></label>
+    <label>Effect<select id="vEffect"><option value="">Koi nahi</option><option value="zoom">Slow Zoom</option><option value="beat">Beat Zoom</option><option value="shake">Beat Shake</option><option value="flash">Beat Flash</option><option value="rgb">RGB Glitch</option><option value="vignette">Vignette</option><option value="bars">DJ Equalizer</option><option value="fade">Fade In / Out</option></select></label>
     <label>Speed<select id="vSpeed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label>
     <label>Video ki awaaz<input type="range" id="vOrig" min="0" max="1" step="0.05" value="1"></label>
     <label>Gaane ki awaaz<input type="range" id="vMusicVol" min="0" max="1" step="0.05" value="1"></label>
   </div>
   <input id="vText" placeholder="Video par likhne wala naam / text" maxlength="60">
   <label class="check"><input type="checkbox" id="vLogo" checked> Channel logo lagao</label>
+  <fieldset>
+    <legend>Caption</legend>
+    <input id="cText" placeholder="Caption likho" maxlength="80">
+    <div class="grid">
+      <label>Kab se (second)<input type="number" id="cFrom" min="0" step="0.1" value="0"></label>
+      <label>Kab tak (second)<input type="number" id="cTo" min="0" step="0.1" value="3"></label>
+      <label>Style<select id="cStyle"><option value="white">White</option><option value="yellow">Yellow Box</option><option value="neon">Neon</option></select></label>
+      <label>Jagah<select id="cPos"><option value="0.78">Neeche</option><option value="0.5">Beech me</option><option value="0.14">Upar</option></select></label>
+    </div>
+    <button id="cAdd">＋ Caption jodo</button>
+    <ul id="cList"></ul>
+  </fieldset>
   <button id="vPlay">▶ Preview</button><button id="vStop">■ Stop</button><button id="vExport" class="hot">⬇ Video Export</button>
   <p id="vStatus" class="hint" role="status"></p>
 </section>
@@ -146,8 +159,8 @@
 
 <footer>© <span id="year"></span> DJ Ankit Palsana · <a href="https://www.youtube.com/@DjAnkitPalsana" target="_blank" rel="noopener">YouTube</a></footer>
 <script src="lame.min.js"></script>
-<script src="audio.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="video.js?v=14"></script>
+<script src="audio.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="video.js?v=15"></script>
 </body>
 </html>
