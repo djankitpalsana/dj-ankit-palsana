@@ -142,3 +142,32 @@ body:not([data-page=home]) #counter{display:none}
   h2{font-size:1.6rem}
 }
 @media(max-width:600px){.menu .owner{grid-column:1/-1}}
+/* ---------- Professional theme ---------- */
+body{font-family:Poppins,system-ui,sans-serif}
+.btn,button{font-family:inherit;font-weight:500;border-radius:12px;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover,button:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+nav{background:#09070fd9;backdrop-filter:blur(12px);align-items:center}
+nav div a{font-size:.88rem;font-weight:500;opacity:.8}nav div a:hover,nav div a.active{opacity:1}
+header>.btn.hot{border-radius:99px;padding:12px 30px;box-shadow:0 8px 28px #ff2d7555}
+.chlogo.big{box-shadow:0 0 50px #ff2d7540;border-radius:50%}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:620px;margin-top:22px}
+.menu .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;margin:0;padding:14px 6px;font-size:.82rem;background:#ffffff0d;border-color:#ffffff1a;backdrop-filter:blur(8px)}
+.menu svg{width:24px;height:24px;fill:none;stroke:var(--b);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section.show{margin-top:24px;margin-bottom:24px;background:#120e1dcc;border:1px solid #ffffff14;border-radius:22px;max-width:min(1050px,94%);box-shadow:0 20px 60px #0006;animation:enter .35s ease}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+h2{font-weight:800;border-left:0;padding-left:0}
+h2:after{content:"";display:block;width:54px;height:4px;border-radius:9px;margin-top:6px;background:linear-gradient(90deg,var(--a),var(--b))}
+input,select{border-radius:12px}li{border-radius:14px}li:hover{border-color:#ffffff3a}
+body:not([data-page=home]) .bg{opacity:.35}
+body:not([data-page=home]) footer{display:block;border:0;font-size:.85rem}
+@media(max-width:600px){
+  .menu{grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin-top:14px}
+  .menu .btn{padding:11px 4px;font-size:.72rem}
+  .menu .owner{grid-column:auto}
+  section.show{margin:12px auto;padding:22px 14px}
+}
+@media(prefers-reduced-motion:reduce){section.show{animation:none}.btn:hover,button:hover{transform:none}}
+@media(min-width:601px){header{padding-top:28px}h1{font-size:clamp(3rem,7vw,4.4rem)}.chlogo.big{width:120px;height:120px;margin-bottom:12px}.eq{height:40px;margin-bottom:12px;overflow:hidden}header p{margin:10px 0 18px}}
+#tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 0}
+#tabs button{white-space:nowrap;flex:none;border-radius:99px;font-size:.85rem}
