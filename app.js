@@ -160,6 +160,7 @@ async function addCover(file, title) {
 // ---------- Pages: button dabane par hi section khulta hai ----------
 function showPage() {
   const id = location.hash.slice(1), page = document.querySelector(`section[id="${CSS.escape(id)}"]`);
+  document.body.dataset.page = page ? id : 'home';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('show', s === page));
   document.querySelector('header').classList.toggle('hide', !!page);
   document.querySelectorAll('nav div a').forEach(a => a.classList.toggle('active', a.hash === '#' + (page ? id : 'home')));
@@ -188,3 +189,14 @@ bg.innerHTML = '<b></b><b></b><b></b>'
   + Array.from({ length: 14 }, (_, i) => `<span style="left:${rand(0, 95)}%;font-size:${rand(16, 34)}px;animation-duration:${rand(9, 18)}s;animation-delay:-${rand(0, 18)}s">${'♪♫♬'[i % 3]}</span>`).join('')
   + '<div>' + Array.from({ length: 32 }, () => `<i style="animation-duration:${rand(0.6, 1.5)}s;animation-delay:-${rand(0, 1.5)}s"></i>`).join('') + '</div>';
 document.body.prepend(bg);
+
+// har page ka alag animation (Home wala upar hai)
+const many = (n, html) => Array.from({ length: n }, (_, i) => html(i)).join('');
+const timing = (min, max) => `animation-duration:${rand(min, max)}s;animation-delay:-${rand(0, max)}s`;
+const wave = 'M0 50' + ' q50 -45 100 0 t100 0'.repeat(8);
+bg.insertAdjacentHTML('beforeend',
+  `<section-bg class="songs">${many(6, i => `<u style="animation-delay:-${i}s"></u>`)}</section-bg>`
+  + `<section-bg class="videos">${many(12, () => `<s style="top:${rand(5, 90)}%;font-size:${rand(20, 56)}px;${timing(8, 18)}">▶</s>`)}</section-bg>`
+  + `<section-bg class="mixer">${many(6, i => `<em style="left:${i % 2 ? rand(60, 85) : rand(-10, 20)}%;top:${i * 16}%;width:${rand(90, 200)}px;${timing(5, 12)}"></em>`)}</section-bg>`
+  + `<section-bg class="editor">${many(4, i => `<svg viewBox="0 0 800 100" preserveAspectRatio="none" style="top:${18 + i * 20}%;animation-duration:${5 + i * 2}s"><path d="${wave}"/></svg>`)}</section-bg>`
+  + `<section-bg class="upload">${many(18, () => `<s style="left:${rand(0, 95)}%;font-size:${rand(16, 40)}px;${timing(3, 8)}">⬆</s>`)}</section-bg>`);
