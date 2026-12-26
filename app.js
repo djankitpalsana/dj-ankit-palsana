@@ -352,19 +352,3 @@ function deleteSong(s) {
 }
 // phone par upar ki patti me khula hua page saamne rahe
 addEventListener('hashchange', () => document.querySelector('nav a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' }));
-
-// ---------- Token yaad rakho: tick karte hi save, upload ka intezaar nahi ----------
-function rememberToken() {
-  const on = $id('remember').checked, repo = $id('ghRepo').value.trim(), token = $id('ghToken').value.trim();
-  store.set('repo', repo || null);
-  store.set('token', on && token ? token : null);
-  const saved = store.get('token') === token && !!token;
-  $id('rememberInfo').textContent = !on ? (token ? 'Token save nahi hai. Page band karte hi hat jayega.' : '')
-    : saved ? '✔ Token is phone/PC par save ho gaya.'
-    : token ? '✖ Browser save nahi kar pa raha. Private/Incognito mode band karo.'
-    : 'Token daalte hi save ho jayega.';
-  if (saved) document.body.classList.add('is-owner');
-}
-$id('remember').addEventListener('change', rememberToken);
-['ghRepo', 'ghToken'].forEach(id => $id(id).addEventListener('input', rememberToken));
-if (store.get('token')) $id('rememberInfo').textContent = '✔ Token is phone/PC par save hai.';
