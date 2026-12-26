@@ -156,3 +156,14 @@ async function addCover(file, title) {
   const n = frames.length, head = [...bytes('ID3'), 3, 0, 0, (n >> 21) & 127, (n >> 14) & 127, (n >> 7) & 127, n & 127];
   return new Blob([new Uint8Array(head), new Uint8Array(frames), data], { type: 'audio/mpeg' });
 }
+
+// ---------- Pages: button dabane par hi section khulta hai ----------
+function showPage() {
+  const id = location.hash.slice(1), page = document.querySelector(`section[id="${CSS.escape(id)}"]`);
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('show', s === page));
+  document.querySelector('header').classList.toggle('hide', !!page);
+  document.querySelectorAll('nav div a').forEach(a => a.classList.toggle('active', a.hash === '#' + (page ? id : 'home')));
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', showPage);
+showPage();

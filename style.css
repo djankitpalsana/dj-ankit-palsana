@@ -51,3 +51,11 @@ li small{color:var(--m)}
 #videoList img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 #videoList span{display:block;padding:8px 10px;font-weight:500}
 .art{width:40px;height:40px;border-radius:50%;flex:none}
+section,footer{display:none}
+section.show{display:block}
+header.hide{display:none}
+header{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:30px;padding-bottom:30px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;max-width:440px;margin-top:10px}
+.menu .btn{min-width:130px}
+nav div a.active{color:var(--a)}
+nav div{gap:12px;font-size:.92rem}
