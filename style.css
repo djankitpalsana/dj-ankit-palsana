@@ -172,3 +172,14 @@ body:not([data-page=home]) footer{display:block;border:0;font-size:.85rem}
 #tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 0}
 #tabs button{white-space:nowrap;flex:none;border-radius:99px;font-size:.85rem}
 #install{width:100%;max-width:360px;margin-top:12px;border-radius:99px;border-color:var(--b)}#install[hidden]{display:none}
+select.langpick{width:auto;margin:0;padding:5px 8px;font-size:.8rem;border-radius:99px;cursor:pointer}
+header .langpick{display:none}
+@media(max-width:600px){
+  nav .langpick{position:absolute;right:10px;top:9px}
+  header{position:relative}
+  header .langpick{display:block;position:absolute;right:12px;top:12px}
+  header .chlogo.big{margin-top:30px}
+}
+html[lang=hi] header p{letter-spacing:0}
+.is-owner .menu .owner{display:flex!important}
+@media(max-width:600px){nav .logo{align-self:flex-start;line-height:32px}}
