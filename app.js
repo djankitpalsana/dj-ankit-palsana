@@ -296,6 +296,7 @@ $id('toUpload').onclick = () => {
   location.replace('#upload');
 };
 bg.insertAdjacentHTML('beforeend', `<section-bg class="vedit">${many(12, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎬</s>`)}</section-bg>`);
+bg.insertAdjacentHTML('beforeend', ['shorts', 'lyrics'].map(k => `<section-bg class="${k}">${many(12, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">${k === 'shorts' ? '▶' : '♬'}</s>`)}</section-bg>`).join(''));
 bg.insertAdjacentHTML('beforeend', `<section-bg class="convert">${many(14, () => `<s style="left:${rand(0, 92)}%;top:${rand(5, 90)}%;font-size:${rand(16, 34)}px;${timing(2, 6)}">🎵</s>`)}</section-bg>`);
 
 // ---------- Owner: gaana edit / delete ----------

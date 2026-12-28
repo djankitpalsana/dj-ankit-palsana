@@ -8,6 +8,15 @@
   const status = t => $('vStatus').textContent = t;
   const num = id => parseFloat($(id).value) || 0;
 
+  let pending = null; // Shorts Maker se aaya hissa
+  window.openShort = (file, start, end) => {
+    const list = new DataTransfer(); list.items.add(file);
+    $('vFile').files = list.files;
+    pending = { start, end };
+    location.replace('#vedit');
+    $('vFile').dispatchEvent(new Event('change'));
+  };
+
   function setup() {
     const c = audioCtx();
     if (gains) return;
@@ -168,6 +177,11 @@
     } else {
       video.onloadeddata = () => {
         $('vStart').value = 0; $('vEnd').value = isFinite(video.duration) ? video.duration.toFixed(1) : '';
+        if (pending) {
+          $('vStart').value = pending.start.toFixed(1); $('vEnd').value = pending.end.toFixed(1);
+          $('vRatio').value = '9:16'; $('vFit').value = 'fill';
+          seek(pending.start).then(() => draw()); pending = null;
+        }
         resize(); status(`Video load ho gayi: ${isFinite(video.duration) ? video.duration.toFixed(1) + ' second' : ''}`);
       };
       video.onerror = () => status('Ye video is browser me nahi khulti.');

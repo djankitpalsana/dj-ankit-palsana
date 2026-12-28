@@ -183,3 +183,9 @@ header .langpick{display:none}
 html[lang=hi] header p{letter-spacing:0}
 .is-owner .menu .owner{display:flex!important}
 @media(max-width:600px){nav .logo{align-self:flex-start;line-height:32px}}
+[data-page=shorts] section-bg.shorts,[data-page=lyrics] section-bg.lyrics{display:block}
+.shorts s,.lyrics s{position:absolute;text-decoration:none;color:var(--b);animation:twinkle infinite alternate}
+textarea{width:100%;background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
+#sVideo{width:100%;max-height:50vh;background:#000;border-radius:12px;margin:8px 0}#sVideo[hidden]{display:none}
+#lCanvas{width:auto;height:auto;max-width:100%;max-height:60vh;display:block;margin:10px auto;cursor:default;touch-action:auto}
+#lTap[hidden]{display:none}
