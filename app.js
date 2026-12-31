@@ -100,11 +100,14 @@ $id('ghToken').value = store.get('token') || '';
 $id('remember').checked = !!store.get('token');
 
 async function gh(path, options = {}) {
+  // copy-paste me aaye space aur chhupe akshar hatao
+  const token = $id('ghToken').value.replace(/[^A-Za-z0-9_]/g, '');
+  if (!/^(github_pat_|ghp_)/.test(token)) throw new Error('Ye GitHub token nahi hai. Token github_pat_ se shuru hota hai.');
   const res = await fetch(`https://api.github.com/repos/${$id('ghRepo').value.trim()}/contents/${path}`, {
     cache: 'no-store', ...options,
-    headers: { Authorization: 'Bearer ' + $id('ghToken').value.trim(), Accept: 'application/vnd.github+json' }
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }
   });
-  if (!res.ok) throw new Error({ 401: 'Token galat ya expire hai', 403: 'Token ko Contents: Read and write permission do', 404: 'Repo nahi mila (ya token ko access nahi)' }[res.status] || 'GitHub error ' + res.status);
+  if (!res.ok) throw new Error({ 401: 'GitHub ne token reject kiya (401). Naya token banao aur copy button se copy karo.', 403: 'Token ko Contents: Read and write permission do', 404: 'Repo nahi mila (ya token ko access nahi)' }[res.status] || 'GitHub error ' + res.status);
   return res.json();
 }
 const base64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
